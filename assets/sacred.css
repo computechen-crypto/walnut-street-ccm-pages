@@ -1,0 +1,149 @@
+/* Original solid objects above independent light, depth and shadow planes. */
+.sacred {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  pointer-events: none;
+  user-select: none;
+  --lean-x: 0deg;
+  --lean-y: 0deg;
+  --drift-x: 0px;
+  --drift-y: 0px;
+}
+.sacred-slot { position: absolute; inset: 0; z-index: 1; perspective: 560px; }
+.sacred-parallax, .sacred-bob { position: absolute; inset: 0; display: block; }
+.sacred-parallax { transform-style: preserve-3d; }
+html[data-motion='on'] .sacred-parallax {
+  transform: translate3d(var(--drift-x), var(--drift-y), 0) rotateX(var(--lean-x)) rotateY(var(--lean-y));
+  transition: transform .65s cubic-bezier(.18,.69,.3,1);
+}
+.sacred-bob { transform-origin: 50% 56%; }
+.sacred-bob img {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(3px 8px 5px #180e086b);
+}
+.sacred-bob::after {
+  content: ''; position: absolute; inset: 0;
+  mask: var(--silhouette) center / contain no-repeat;
+  background: linear-gradient(113deg, transparent 32%, #fff4d538 49%, #ffd69725 51%, transparent 65%) 100% 0 / 235% 100%;
+  mix-blend-mode: screen; opacity: 0;
+}
+.sacred-aura, .sacred-shadow { position: absolute; pointer-events: none; }
+.sacred-aura { inset: -20% -31% -8%; background: radial-gradient(ellipse at 49% 44%,#d491474a 0, #dda25b19 34%,transparent 70%); }
+.sacred-shadow { left: 14%; right: 8%; height: 18%; bottom: 4%; background: radial-gradient(ellipse, #25120782, #25120829 45%, transparent 72%); }
+.sacred-dust { position: absolute; inset: -13% -19% 3%; }
+.sacred-dust i {
+  position: absolute; left: var(--x); top: var(--y); width: 2px; height: 2px;
+  border-radius: 50%; background: #ffe6aa; box-shadow: 0 0 7px #ffbc64;
+  opacity: .32;
+}
+.sacred-dust i:nth-child(1) { --x: 11%; --y: 69%; --delay: -2.2s; }
+.sacred-dust i:nth-child(2) { --x: 23%; --y: 33%; --delay: -6.5s; }
+.sacred-dust i:nth-child(3) { --x: 79%; --y: 51%; --delay: -4.4s; }
+.sacred-dust i:nth-child(4) { --x: 94%; --y: 63%; --delay: -7.8s; }
+
+/* Stack each object in a reserved area, never over the text or controls. */
+.chapel .sacred--cross {
+  position: absolute; z-index: 2; top: 9px; left: clamp(1px,3.2%,25px);
+  height: clamp(69px,calc(39vw - 404px),158px); aspect-ratio: 412/620;
+}
+.sacred--cross .sacred-aura { inset: -20% -72% -8%; opacity: .68; }
+.sacred--cross img { filter: brightness(1.11) drop-shadow(0 1px 4px #201108d9) drop-shadow(3px 8px 5px #180e0879); }
+.sacred--cross .sacred-shadow { display: none; }
+.sacred-slot--cross { --silhouette: url('sacred-cross.webp'); --tempo: 7.8s; --phase: -1.25s; --rise: -13px; --fall: 6px; --wander: 6px; }
+
+.faith-closing {
+  display: grid; grid-template-columns: minmax(0,1fr) clamp(138px,16vw,227px);
+  align-items: start; gap: 7px 10px; margin-top: 5px;
+}
+.faith-closing .faith-references { align-self: center; }
+.sacred--communion { height: clamp(100px,10vw,143px); }
+.sacred--communion .sacred-aura { display: none; }
+.sacred--communion .sacred-shadow { background: radial-gradient(ellipse, #80522860,#8052282b 33%,transparent 72%); }
+.sacred--communion img { filter: drop-shadow(2px 6px 4px #552e1a58); }
+.sacred-slot--cup {
+  inset: 1% auto 6% 1%; width: 56%;
+  --silhouette: url('sacred-cup.webp'); --tempo: 7.6s; --phase: -4.3s; --rise: -10px; --fall: 3px; --wander: 4px;
+}
+.sacred-slot--paten {
+  z-index: 2; inset: 42% 0 2% 36%;
+  --silhouette: url('sacred-paten.webp'); --tempo: 8.4s; --phase: -1.3s; --rise: -8px; --fall: 2px; --wander: -2px;
+}
+
+.trinity-section .trinity-heading {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center;
+}
+.trinity-section .trinity-controls { align-self: end; }
+.sacred--dove { width: clamp(104px,13vw,185px); height: clamp(79px,10.2vw,143px); margin-inline: clamp(0px,1.2vw,18px); }
+.sacred--dove .sacred-aura { opacity: .91; }
+.sacred--dove .sacred-shadow { bottom: -2%; opacity: .57; }
+.sacred-slot--dove { --silhouette: url('sacred-dove.webp'); --tempo: 8.8s; --phase: -1.3s; --rise: -15px; --fall: 4px; --wander: -5px; }
+
+.prayer-section .prayer-layout::before { display: none; }
+.prayer-section .prayer-layout { align-items: center; }
+.sacred--lamp { width: min(100%,230px); height: clamp(100px,13vw,168px); justify-self: center; }
+.sacred--lamp .sacred-aura { inset: -25% -21% -6%; background: radial-gradient(ellipse at 36% 38%,#e990465c 0,#ed9d4a32 23%,transparent 65%); mix-blend-mode: screen; }
+.sacred--lamp .sacred-shadow { bottom: 1%; }
+.sacred-slot--lamp { --silhouette: url('sacred-lamp.webp'); --tempo: 9.6s; --phase: -1.5s; --rise: -11px; --fall: 4px; --wander: 3px; }
+
+html[data-motion='on'] .sacred-bob { animation: sacred-float var(--tempo) ease-in-out var(--phase) infinite paused; }
+html[data-motion='on'] .sacred-bob::after { animation: sacred-glint 9s ease-in-out var(--phase) infinite paused; }
+html[data-motion='on'] .sacred-shadow { animation: sacred-shadow 8s ease-in-out -1.1s infinite paused; }
+html[data-motion='on'] .sacred--lamp .sacred-aura { animation: sacred-lamplight 5.8s ease-in-out -1.4s infinite alternate paused; }
+html[data-motion='on'] .sacred-dust i { animation: sacred-dust 8.8s ease-in-out var(--delay) infinite paused; }
+html[data-motion='on'] .sacred.scene-visible :is(.sacred-bob,.sacred-shadow,.sacred-aura,.sacred-dust i),
+html[data-motion='on'] .sacred.scene-visible .sacred-bob::after { animation-play-state: running; }
+
+@keyframes sacred-float {
+  0%,100% { transform: translate3d(0,var(--fall),0) rotateX(-3deg) rotateY(-6deg) rotateZ(-1.7deg); }
+  49% { transform: translate3d(var(--wander),var(--rise),10px) rotateX(4deg) rotateY(8deg) rotateZ(1.7deg); }
+}
+@keyframes sacred-glint {
+  0%,16% { background-position: 100% 0; opacity: 0; }
+  40% { opacity: .85; }
+  72%,100% { background-position: 0 0; opacity: 0; }
+}
+@keyframes sacred-shadow {
+  0%,100% { transform: translateX(2px) scaleX(.96); opacity: .79; }
+  49% { transform: translateX(-3px) scaleX(1.12); opacity: .39; }
+}
+@keyframes sacred-lamplight {
+  0% { transform: scale(.95) translateY(1px); opacity: .61; }
+  36% { opacity: .88; }
+  71% { opacity: .74; }
+  100% { transform: scale(1.07) translateY(-3px); opacity: .96; }
+}
+@keyframes sacred-dust {
+  0%,100% { transform: translate3d(0,7px,0); opacity: .06; }
+  45% { opacity: .61; }
+  76% { transform: translate3d(6px,-10px,0); opacity: .28; }
+}
+
+@media (min-width:921px) and (max-width:1199px) {
+  .chapel .sacred--cross { left: -11px; top: 5px; height: 65px; }
+}
+@media (min-width:731px) and (max-width:920px) {
+  .chapel .sacred--cross { left: 3.5%; top: 62px; height: 78px; }
+  .sacred-slot--cross { --rise: -7px; --fall: 4px; }
+  .faith-closing { grid-template-columns: minmax(0,1fr) 127px; }
+}
+@media (min-width:881px) and (max-width:920px) {
+  .chapel .sacred--cross { top: 8px; }
+}
+@media (max-width:730px) {
+  .hero .chapel[data-sacred-stage] { height: clamp(356px,97vw,510px); }
+  .chapel .sacred--cross { left: 10%; top: 52px; height: clamp(44px,13vw,90px); }
+  .sacred-slot--cross { --rise: -8px; --fall: 3px; --wander: 3px; }
+  .faith-closing { grid-template-columns: minmax(0,1fr) clamp(109px,34vw,183px); }
+  .trinity-section .trinity-heading { grid-template-columns: minmax(0,1fr) clamp(69px,23vw,115px); align-items: center; row-gap: 9px; }
+  .trinity-section .trinity-controls { grid-column: 1/-1; margin-top: 0; }
+  .sacred--dove { width: 100%; height: clamp(58px,18.4vw,99px); margin: 0; }
+  .sacred-slot--dove { --rise: -9px; --fall: 3px; }
+  .prayer-section .prayer-layout { padding-left: 0; grid-template-columns: clamp(60px,24vw,142px) minmax(0,1fr); gap: 10px 14px; }
+  .prayer-section .prayer-layout .button { grid-column: 2; white-space: normal; }
+  .sacred--lamp { height: clamp(56px,20vw,111px); }
+  .sacred-slot--lamp { --rise: -6px; --fall: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sacred-dust { display: none; }
+}

@@ -1,0 +1,37 @@
+/* A parish field journal: one lead photograph, three marginal scripture notes, then the table. */
+.roots-section{padding-block:clamp(57px,7vw,99px);border-block:1px solid var(--season-edge,#ad8658)}
+.roots-opening{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(31px,6vw,96px)}
+.roots-opening h2{max-width:10em;font-size:clamp(2.03rem,4vw,3.95rem);line-height:1.23;letter-spacing:.01em;word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
+.roots-opening .section-prologue{min-width:0}
+.roots-opening .section-prologue p:not(.eyebrow){max-width:37em}
+.roots-photo{min-width:0;margin:0;padding:9px 9px 0;background:var(--season-card,#f6e9d5);border:1px solid var(--season-edge,#b39065);box-shadow:0 9px 15px #45270f26,0 1px #9a724e65}
+.roots-photo--planting{padding:13px 13px 0;transform:rotate(.7deg);box-shadow:0 17px 26px #482b1740,0 2px #9a724e65}
+.roots-photo img{display:block;width:100%;height:auto;object-fit:cover;border:1px solid #61473280}
+.roots-photo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;align-items:center;color:var(--ink-muted);font-size:.78rem;line-height:1.35;padding:3px 1px}
+.roots-disclaimer{font-size:.82rem;font-weight:650;color:var(--ink)}
+.roots-photo figcaption a,.roots-license a{display:inline-flex;gap:4px;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:3px;color:var(--season-ink,#693a20)}
+.roots-photo--planting figcaption a{min-height:39px}
+.roots-scripture{list-style:none;margin:clamp(39px,6vw,79px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--season-edge,#b5956b)}
+.roots-scripture li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:10px 15px;padding:clamp(17px,2vw,29px) clamp(13px,2.1vw,32px);border-inline-start:1px solid var(--season-edge,#b5956b)}
+.roots-scripture li:first-child{border-inline-start:0;padding-inline-start:0}
+.roots-index{padding-top:2px;color:var(--season-ink,#7c4a25);font:600 1.25rem/1.4 var(--latin);min-width:1.3em;text-align:center}
+.roots-scripture h3{font-size:clamp(1.12rem,1.7vw,1.52rem);line-height:1.4}
+.roots-scripture blockquote{color:var(--season-ink,#66391f);font:600 1.02rem/1.65 var(--display);margin:9px 0 1px}
+.roots-scripture p{color:var(--ink-muted);margin-top:3px;font-size:.92rem;line-height:1.65}
+.roots-scripture .roots-reference{min-height:42px;font-size:.83rem}
+.roots-gatherings{padding-top:clamp(35px,5vw,65px)}
+.roots-gatherings h3{margin:9px 0 20px;font-size:clamp(1.65rem,2.9vw,2.7rem)}
+.roots-gathering-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,42px)}
+.roots-gathering-grid article{min-width:0}
+.roots-gathering-grid h4{margin:17px 0 4px;font:600 clamp(1.16rem,2vw,1.68rem)/1.4 var(--display)}
+.roots-gathering-grid article p{color:var(--ink-muted);line-height:1.7}
+.roots-license{margin-top:18px;color:var(--ink-muted);font-size:.86rem}
+@media(max-width:910px){.roots-scripture li{gap:8px}.roots-index{font-size:1rem;min-width:1.15em}}
+@media(max-width:720px){
+  .roots-opening,.roots-scripture,.roots-gathering-grid{grid-template-columns:minmax(0,1fr)}
+  .roots-opening{gap:25px}.roots-opening h2{max-width:none}.roots-photo--planting{transform:none}
+  .roots-scripture li,.roots-scripture li:first-child{padding:17px 0;border-inline-start:0;gap:10px}
+  .roots-scripture li+li{border-top:1px solid var(--season-edge,#b5956b)}
+  .roots-gathering-grid{gap:22px}
+  .roots-photo figcaption a,.roots-license a{min-height:44px}
+}

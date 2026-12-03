@@ -1,0 +1,143 @@
+/* A teaching slate and recessed chalk ledge, not another picture frame. */
+@font-face {
+  font-family: 'Lesson Kai';
+  src: url('teaching-kai.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+
+.sermon-board {
+  --rail: clamp(12px, 1.45vw, 20px);
+  --chalk: #f4efe1;
+  --chalk-warm: #efcf90;
+  --hand: 'Lesson Kai', 'Kaiti SC', KaiTi, 'AR PL UKai CN', var(--display);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: var(--rail);
+  background: #775334;
+  box-shadow: 0 0 0 1px #291a10, 2px 4px 0 #382517, 8px 19px 28px #100906bd;
+}
+.sermon-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: var(--rail) solid #946845;
+  border-image: url('teaching-rail.webp') 64 stretch;
+  pointer-events: none;
+}
+.lesson-slate {
+  padding: clamp(19px, 2.5vw, 34px) clamp(17px, 2.55vw, 36px) clamp(23px, 2.65vw, 39px);
+  color: var(--chalk);
+  background: #252f29 url('teaching-slate.webp') center / 100% 100% no-repeat;
+  box-shadow: inset 1px 2px 3px #101710b8, inset 0 4px 13px #11140daa, 0 0 0 1px #32261b;
+}
+.lesson-slate > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d7dbca;
+  font: 600 .71rem/1.32 var(--latin);
+  letter-spacing: .11em;
+}
+.lesson-slate > .eyebrow::before {
+  content: '';
+  width: clamp(13px, 1.45vw, 20px);
+  height: 4px;
+  flex: none;
+  background: url('teaching-stroke.webp') left center / 100% 100% no-repeat;
+  opacity: .61;
+}
+.lesson-heading {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: .19em;
+  color: var(--chalk);
+  font: 400 clamp(2.25rem, 3.85vw, 3.5rem)/1.14 var(--hand);
+  letter-spacing: .025em;
+  text-shadow: 0 0 .045em #f8f4dc51, 0 1px #e2e0cb4d;
+}
+.lesson-heading > span {
+  display: block;
+  mask: url('teaching-grain.webp') left top / 51px 51px repeat;
+}
+.lesson-heading::after {
+  content: '';
+  display: block;
+  width: 96%;
+  height: 8px;
+  margin: .02em 0 0 .05em;
+  background: url('teaching-stroke.webp') left center / 100% 100% no-repeat;
+  opacity: .89;
+}
+.lesson-intro {
+  max-width: 21em;
+  margin-top: .65em;
+  color: #e6e7db;
+  font-size: .96rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.lesson-slate .sermon-label {
+  margin: 1.2em 0 .25em;
+  padding: .83em 0 .82em;
+  border-block: 1px solid #e6e5c650;
+  color: var(--chalk);
+}
+.lesson-slate .sermon-label .eyebrow {
+  color: var(--chalk-warm);
+  font: 400 1rem/1.2 var(--hand);
+  letter-spacing: .13em;
+}
+.lesson-slate .sermon-label h3 {
+  margin: .2em 0 .16em;
+  color: var(--chalk);
+  font: 400 clamp(1.28rem, 2.15vw, 1.67rem)/1.32 var(--hand);
+}
+.lesson-slate .sermon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  color: #d7dace;
+  font: 400 .96rem/1.38 var(--hand);
+  letter-spacing: .07em;
+}
+.lesson-slate .sermon-meta span[aria-hidden] {
+  color: #c1c7b8;
+  font-size: .61em;
+}
+.lesson-slate .text-link {
+  color: var(--chalk-warm);
+  font-size: .89rem;
+  text-decoration: underline;
+  text-decoration-color: #efcf909e;
+  text-underline-offset: 4px;
+}
+.lesson-slate .text-link:hover { color: #fff4ce; text-decoration-color: currentColor; }
+.lesson-slate .text-link:focus-visible { outline-color: #f4e3b4; }
+.lesson-tray {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: calc(100% + clamp(5px, 1.25vw, 15px));
+  max-width: none;
+  height: auto;
+  translate: -50% 21%;
+  filter: drop-shadow(0 6px 5px #0e0905ad);
+  pointer-events: none;
+}
+
+@media (max-width: 780px) {
+  .sermon-board { width: min(100%, 485px); justify-self: center; }
+  .sermon-layout { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .lesson-slate { padding-bottom: clamp(24px, 6vw, 42px); }
+  .lesson-heading { font-size: clamp(2.55rem, 9.7vw, 3.5rem); }
+}
+@media (forced-colors: active) {
+  .sermon-board { border: 1px solid CanvasText; }
+  .sermon-board::before, .lesson-tray { display: none; }
+  .lesson-heading > span { mask: none; }
+}
