@@ -2,20 +2,26 @@
 (() => {
   'use strict';
   const SEASONS = Object.freeze({
-    ordinary:  { label:'常年',     art:'',                 bar:'#21160f' },
-    advent:    { label:'将临期',   art:'四烛守望',           bar:'#241c2c' },
-    christmas: { label:'圣诞节',   art:'星光、松枝与马槽',    bar:'#301820' },
-    epiphany:  { label:'主显日',   art:'夜色中的星与礼物',    bar:'#131d2c' },
-    lent:      { label:'预苦期',   art:'灰烬与粗麻',          bar:'#231c28' },
-    palm:      { label:'棕枝主日', art:'棕枝迎主',            bar:'#20291c' },
-    supper:    { label:'圣周四',   art:'同桌领受饼与杯',       bar:'#302419' },
-    passion:   { label:'受难周',   art:'静默的十字架',        bar:'#21181b' },
-    easter:    { label:'复活节',   art:'空墓前的晨光',        bar:'#2b3020' },
-    ascension: { label:'升天日',   art:'拱窗之外的晨空',      bar:'#1c2a37' },
-    pentecost: { label:'圣灵降临节', art:'火焰与圣灵之鸽',     bar:'#3a1a17' },
-    trinity:   { label:'三一主日', art:'相扣的三一交环',      bar:'#282821' },
+    ordinary:  { label:'常年',     art:'',                 bar:'#21160f', score:'晨祷' },
+    advent:    { label:'将临期',   art:'四烛守望',           bar:'#241c2c', score:'烛光守望' },
+    christmas: { label:'圣诞节',   art:'星光、松枝与马槽',    bar:'#301820', score:'马槽星光' },
+    epiphany:  { label:'主显日',   art:'夜色中的星与礼物',    bar:'#131d2c', score:'循星而行' },
+    lent:      { label:'预苦期',   art:'灰烬与粗麻',          bar:'#231c28', score:'灰中的祈祷' },
+    palm:      { label:'棕枝主日', art:'棕枝迎主',            bar:'#20291c', score:'棕枝之路' },
+    supper:    { label:'圣周四',   art:'同桌领受饼与杯',       bar:'#302419', score:'同席之夜' },
+    passion:   { label:'受难周',   art:'静默的十字架',        bar:'#21181b', score:'静默十架' },
+    easter:    { label:'复活节',   art:'空墓前的晨光',        bar:'#2b3020', score:'清晨已至' },
+    ascension: { label:'升天日',   art:'拱窗之外的晨空',      bar:'#1c2a37', score:'向光而升' },
+    pentecost: { label:'圣灵降临节', art:'火焰与圣灵之鸽',     bar:'#3a1a17', score:'风与火' },
+    trinity:   { label:'三一主日', art:'相扣的三一交环',      bar:'#282821', score:'三声合一' },
+    thanksgiving: { label:'感恩节', art:'南瓜、麦穗与丰收桌', bar:'#302019', civil:true, score:'收成之后' },
+    newyear: { label:'元旦', art:'午夜钟声与烛光', bar:'#1c2234', civil:true, score:'新岁钟声' },
+    independence: { label:'美国独立日', art:'红白蓝布幔', bar:'#242f45', civil:true, score:'同盼平安' },
+    labor: { label:'美国劳工节', art:'木作台与手工工具', bar:'#232e25', civil:true, score:'手中有光' },
   });
-  const yearDay = (y,m,d) => Date.UTC(y,m-1,d) / 86_400_000;
+  const dayMs = 86_400_000;
+  const yearDay = (y,m,d) => Date.UTC(y,m-1,d) / dayMs;
+  const weekdayOnOrAfter = (start, weekday) => start + (weekday + 7 - new Date(start*dayMs).getUTCDay()) % 7;
   const localFormat = new Intl.DateTimeFormat('en-US', {
     timeZone:'America/Kentucky/Louisville', calendar:'gregory', numberingSystem:'latn',
     year:'numeric', month:'numeric', day:'numeric',
@@ -36,9 +42,10 @@
     const parts = Object.fromEntries(localFormat.formatToParts(instant).map(part => [part.type, Number(part.value)]));
     const {year:y, month:m, day:d} = parts;
     const day = yearDay(y,m,d), fromEaster = day - westernEaster(y);
-    const nov27 = yearDay(y,11,27);
-    const advent = nov27 + (7-new Date(nov27*86_400_000).getUTCDay()) % 7;
+    const advent = weekdayOnOrAfter(yearDay(y,11,27),0);
     const view = (key, label = SEASONS[key].label) => ({key, ...SEASONS[key], label});
+    // A single New Year's Day visual, then back to Christmas through January 5.
+    if (m === 1 && d === 1) return view('newyear');
     if ((m === 12 && d >= 25) || (m === 1 && d <= 5)) return view('christmas');
     if (m === 1 && d === 6) return view('epiphany');
     if (day >= advent && day < yearDay(y,12,25)) return view('advent');
@@ -51,6 +58,10 @@
     if (fromEaster === 49) return view('pentecost');
     if (fromEaster === 56) return view('trinity');
     if (fromEaster >= 0 && fromEaster < 49) return view('easter', fromEaster ? '复活节期' : '复活节');
+    // Actual U.S. holiday dates, not federal employees' substitute days off.
+    if (m === 11 && day === weekdayOnOrAfter(yearDay(y,11,22),4)) return view('thanksgiving');
+    if (m === 7 && d === 4) return view('independence');
+    if (m === 9 && day === weekdayOnOrAfter(yearDay(y,9,1),1)) return view('labor');
     return view('ordinary');
   }
 
@@ -67,8 +78,10 @@
   function sync() {
     const today = seasonAt(new Date());
     const active = choice === 'auto' ? today : {key:choice,...SEASONS[choice]};
+    const changed = root.dataset.season !== active.key;
     root.dataset.season = active.key;
     root.dataset.seasonMode = choice;
+    if (changed) window.dispatchEvent(new CustomEvent('walnut:season', {detail:{key:active.key, name:active.score}}));
     if (bar) bar.content = active.bar;
     if (select) {
       select.value = choice;
@@ -82,7 +95,13 @@
   function setup() {
     select = document.querySelector('[data-season-choice]');
     if (select) {
-      for (const [key, season] of Object.entries(SEASONS)) select.add(new Option(season.label,key));
+      select.add(new Option(SEASONS.ordinary.label,'ordinary'));
+      const church = document.createElement('optgroup'); church.label = '教会节期';
+      const civil = document.createElement('optgroup'); civil.label = '美国节日';
+      for (const [key, season] of Object.entries(SEASONS)) {
+        if (key !== 'ordinary') (season.civil ? civil : church).append(new Option(season.label,key));
+      }
+      select.append(church,civil);
       select.addEventListener('change', () => {
         choice = validChoice(select.value);
         try { localStorage.setItem(storageKey, choice); } catch (_) { /* works on this page without storage */ }
@@ -99,5 +118,11 @@
   window.addEventListener('storage', event => { if (!event.key || event.key === storageKey) { choice = read(); sync(); } });
   window.addEventListener('pageshow', () => { sync(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-  window.setInterval(() => { if (!document.hidden && choice === 'auto') sync(); }, 60_000);
+  function scheduleMinuteSync() {
+    window.setTimeout(() => {
+      if (!document.hidden && choice === 'auto') sync();
+      scheduleMinuteSync();
+    }, 60_000 - Date.now() % 60_000);
+  }
+  scheduleMinuteSync();
 })();

@@ -14,7 +14,9 @@
 .hero-copy{z-index:2;text-shadow:0 2px 20px #160c06c2}.hero h1{color:#faf1e4}.hero h1 em{color:#f0c484;text-shadow:0 4px 18px #1b0c08a8}.hero-intro{color:#ecddcc}.hero-identity{color:#eddeca}.hero-secondary{background:#21160e6b;color:#f2dcc0;box-shadow:0 4px 15px #170b076d}
 .hero .chapel{height:clamp(454px,41vw,610px);isolation:auto;overflow:visible;border:0;box-shadow:none;background:transparent}
 .chapel::before,.chapel::after{display:none}.chapel-top{top:6px;left:auto;right:0;gap:15px}.chapel-inscription{font-size:.79rem;text-shadow:0 2px 4px #21130d,0 0 18px #110b08;letter-spacing:.15em}
-.organ-switch{color:#f5debc;background:#21160eea;box-shadow:0 6px 18px #130d08a6}.chapel-credit{position:absolute;z-index:4;right:0;bottom:-18px;color:#e1c5a5;font-size:.69rem;text-shadow:0 1px 6px #1a0c06}.chapel-credit:hover{text-decoration:underline}
+.organ-switch{color:#f5debc;background:#21160eea;box-shadow:0 6px 18px #130d08a6;min-height:44px}
+.hero .score-title{padding:5px 7px;border:1px solid var(--season-trim,#8c6b4d);border-radius:3px;background:var(--season-deep,#2b1d14);font:600 .74rem/1.35 var(--body);letter-spacing:.025em;white-space:nowrap}
+.chapel-credit{position:absolute;z-index:4;right:0;bottom:-18px;color:#e1c5a5;font-size:.69rem;text-shadow:0 1px 6px #1a0c06}.chapel-credit:hover{text-decoration:underline}
 .chapel-glow{z-index:0;inset:0 -10% 45%;background:radial-gradient(ellipse at 79% 12%,#ffd79561,transparent 43%),linear-gradient(123deg,transparent 46%,#ffdd9951 53%,#ffe3a020 57%,transparent 68%);mask-image:linear-gradient(to bottom,#000,transparent 87%);mix-blend-mode:screen;opacity:.52}
 .pipe-glint{display:none}.chapel-dust{z-index:0;inset:6% 8% 12% 15%;opacity:.66}
 .bible-widget{width:min(84%,516px);left:54%;bottom:clamp(3px,.7vw,14px);isolation:isolate}

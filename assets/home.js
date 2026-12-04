@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const html = document.documentElement;
-  const { scripture, sermons } = JSON.parse(document.getElementById('home-data').textContent);
+  const { scripture, sermons, staticBase } = JSON.parse(document.getElementById('home-data').textContent);
   const pad = (n) => String(n).padStart(2, '0');
   const direct = (i, d, n) => (i + d + n) % n;
   const inMotion = () => html.dataset.motion !== 'off' && !!Element.prototype.animate;
@@ -103,7 +103,12 @@
   const sound = chapel.querySelector('[data-organ]');
   const audio = chapel.querySelector('[data-organ-audio]');
   const soundLabel = sound.querySelector('span');
+  const scoreLabel = chapel.querySelector('[data-organ-score]');
   const status = chapel.querySelector('[data-organ-status]');
+  const videoOwnsAudio = () => !!document.querySelector('[data-video-screen] iframe');
+  const musicBase = new URL(staticBase, document.baseURI);
+  let trackKey = '';
+  let trackName = '晨祷';
   let mutedByChoice = false;
   try { mutedByChoice = localStorage.getItem('walnut-organ-paused') === 'yes'; } catch (_) { /* optional preference */ }
   let waitingForGesture = false;
@@ -117,7 +122,7 @@
   const syncAudio = () => {
     const playing = !audio.paused && !audio.ended;
     sound.setAttribute('aria-pressed', String(playing));
-    soundLabel.textContent = playing ? '暂停琴声' : waitingForGesture ? '启用琴声' : '播放《晨祷》';
+    soundLabel.textContent = playing ? '暂停琴声' : waitingForGesture ? '启用琴声' : '播放琴声';
     chapel.classList.toggle('is-playing', playing);
   };
   const stopOrgan = (message = '琴声已暂停。') => {
@@ -128,13 +133,13 @@
     status.textContent = message;
   };
   const startOrgan = async (automatic) => {
-    if (mutedByChoice) return;
+    if (mutedByChoice || videoOwnsAudio()) return;
     const request = ++audioRequest;
     waitingForGesture = false;
     try {
       await audio.play();
       if (request !== audioRequest) return;
-      status.textContent = '正在播放 AI 原创管风琴《晨祷》。';
+      status.textContent = `正在播放 AI 原创管风琴《${trackName}》。`;
     } catch (error) {
       if (request !== audioRequest) return;
       waitingForGesture = automatic && error.name === 'NotAllowedError';
@@ -143,9 +148,10 @@
     syncAudio();
   };
   for (const event of ['playing','pause','ended']) audio.addEventListener(event,syncAudio);
-  audio.addEventListener('ended', () => { status.textContent = '《晨祷》已经播放结束。'; });
+  audio.addEventListener('ended', () => { status.textContent = `《${trackName}》已经播放结束。`; });
   sound.addEventListener('click', () => {
     if (!audio.paused && !audio.ended) { preferQuiet(true); stopOrgan(); }
+    else if (videoOwnsAudio()) { status.textContent = '讲道播放中，琴声保持暂停。'; }
     else { preferQuiet(false); void startOrgan(false); }
   });
   const firstGesture = (event) => {
@@ -155,9 +161,26 @@
   };
   document.addEventListener('click',firstGesture);
   document.addEventListener('keydown',firstGesture);
+  const selectScore = ({key, name}) => {
+    if (key === trackKey || !/^[a-z]+$/.test(key) || typeof name !== 'string') return;
+    trackKey = key;
+    trackName = name;
+    stopOrgan(''); // Invalidate asynchronous play responses for the previous source.
+    const filename = key === 'ordinary' ? 'organ-prayer.mp3' : `season-score-${key}.mp3`;
+    const src = new URL(filename, musicBase).href;
+    if (audio.src !== src) audio.src = src;
+    audio.dataset.track = key;
+    scoreLabel.textContent = `配乐 ·《${name}》`;
+    sound.title = `《${name}》· AI 原创管风琴曲`;
+    if (mutedByChoice || videoOwnsAudio()) status.textContent = `已选择《${name}》，琴声保持暂停。`;
+    else void startOrgan(true);
+  };
+  window.addEventListener('walnut:season', event => selectScore(event.detail));
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!trackKey) selectScore({key:'ordinary',name:'晨祷'});
+  }, {once:true});
   window.addEventListener('pagehide', () => stopOrgan(''));
   syncAudio();
-  if (!mutedByChoice) void startOrgan(true);
 
   const gallery = document.querySelector('[data-sermons]');
   const frame = gallery.querySelector('[data-video-frame]');
