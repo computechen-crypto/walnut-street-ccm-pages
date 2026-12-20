@@ -1,0 +1,108 @@
+.welcome {
+  --welcome-rule: #a27d57;
+  --welcome-deep: #483024;
+  --welcome-cream: #fbefdc;
+  border-block-end: 1px solid var(--welcome-rule);
+  font-size: clamp(1rem, .95rem + .18vw, 1.13rem);
+  line-height: 1.85;
+}
+.welcome-inner { padding-block: clamp(30px, 5.2vw, 76px); }
+.welcome-lead, .welcome-letter, .welcome-farewell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(22px, 4.4vw, 64px);
+  align-items: center;
+}
+.welcome-intro h2 {
+  margin-block: 5px 18px;
+  font: 600 clamp(2.1rem, 4.6vw, 4.05rem)/1.16 var(--display);
+  letter-spacing: .025em;
+  color: var(--welcome-deep);
+}
+.welcome-questions {
+  border-block: 1px solid var(--welcome-rule);
+  padding-block: 10px;
+  font-weight: 600;
+}
+.welcome-questions p { margin: 0; padding-block: 3px; }
+.welcome-reply { margin-block: 15px 0; color: #6c391e; font-weight: 700; overflow-wrap: anywhere; }
+.welcome-photo {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 6px 0;
+  background: var(--welcome-cream);
+  border: 1px solid #a78b68;
+  box-shadow: 0 5px 12px #462c242a;
+}
+.welcome-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 38 / 27;
+  object-fit: cover;
+}
+.welcome-photo--lead img { aspect-ratio: 128 / 85; }
+.welcome-photo figcaption { display: grid; gap: 2px; padding: 6px 2px; }
+.welcome-photo figcaption strong { color: var(--welcome-deep); font-size: 1.02rem; }
+.welcome-credit {
+  color: #614936;
+  font-size: .8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.welcome-credit a, .welcome-license a { color: #5b3824; text-decoration: underline; text-underline-offset: .17em; }
+.welcome-letter {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  padding-block: clamp(24px, 4.4vw, 53px);
+}
+.welcome-people h3, .welcome-note h3, .welcome-closing h3 {
+  margin: 0 0 10px;
+  font: 650 clamp(1.3rem, 2.4vw, 1.86rem)/1.42 var(--display);
+  color: var(--welcome-deep);
+}
+.welcome-people p, .welcome-note p, .welcome-closing p { margin-block: 0 10px; }
+.welcome-people ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.welcome-people li { padding-block: 2px; }
+.welcome-note {
+  padding: clamp(17px, 3vw, 32px);
+  background: var(--welcome-cream);
+  border-block: 1px solid var(--welcome-rule);
+  box-shadow: inset 0 3px #a27d5730, 0 5px 10px #462c2412;
+}
+.welcome-note .welcome-aside { color: #6a5140; font-size: .94rem; }
+.welcome-note .welcome-note-last { margin-block: 16px 0; font-weight: 650; }
+.welcome-note .welcome-visit-note { margin-block: 12px 0; padding-top: 8px; border-top: 1px solid #a27d5780; color: #694935; font-size: .88rem; }
+.welcome-outings {
+  padding-block: clamp(16px, 2.8vw, 31px) clamp(20px, 3.3vw, 36px);
+  border-block: 1px solid var(--welcome-rule);
+}
+.welcome-outings-intro { margin: 0 0 13px; font-weight: 650; }
+.welcome-album {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 1.6vw, 22px);
+}
+.welcome-farewell {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  margin-block: clamp(20px, 4vw, 47px) clamp(20px, 3vw, 36px);
+}
+.welcome-farewell img { aspect-ratio: 2 / 1; }
+.welcome-closing .welcome-signoff { margin: 15px 0 0; color: #6a351d; text-wrap: balance; font: 700 clamp(1.15rem, 2.6vw, 1.86rem)/1.5 var(--display); }
+.welcome-footer { border-block-start: 1px solid var(--welcome-rule); padding-top: clamp(15px, 2.6vw, 26px); }
+.welcome-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.welcome-links .button, .welcome-links .text-link { min-height: 44px; }
+.welcome-links .button:not(.button-ink) { color: var(--welcome-deep); background: var(--welcome-cream); border-color: var(--welcome-rule); }
+.welcome-links .text-link { display: inline-flex; align-items: center; }
+.welcome-practical, .welcome-license { margin: 11px 0 0; max-width: 62em; color: #634736; font-size: .85rem; }
+.welcome-license { margin-top: 5px; }
+@media (max-width: 780px) {
+  .welcome-lead, .welcome-letter { grid-template-columns: minmax(0, 1fr); }
+  .welcome-album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .welcome-farewell { grid-template-columns: minmax(0, 1fr); }
+  .welcome-farewell .welcome-photo { max-width: 540px; }
+  .welcome-photo--lead img { aspect-ratio: 5 / 3; }
+}
+@media (max-width: 375px) {
+  .welcome-photo { padding: 4px 4px 0; }
+  .welcome-credit a { display: inline-block; }
+}
