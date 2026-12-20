@@ -8,6 +8,7 @@
   const label = scene.querySelector('[data-faith-caption]');
   const latin = scene.querySelector('[data-faith-latin]');
   const glass = scene.querySelector('.rose-glass');
+  const status = section.querySelector('[data-faith-status]');
   const photoCredit = scene.querySelector('[data-faith-photo-credit]');
   let transitions = [];
   const cancel = () => { transitions.forEach(item => item.cancel()); transitions = []; };
@@ -22,6 +23,9 @@
     label.textContent = current.dataset.caption;
     latin.textContent = current.dataset.latin;
     photoCredit.hidden = current.dataset.visual !== 'faith-grace.webp';
+    if (animate && status && status.textContent !== current.dataset.documentTitle) {
+      status.textContent = current.dataset.documentTitle;
+    }
     cancel();
     if (animate && root.dataset.motion !== 'off' && glass.animate) {
       transitions = [glass.animate([{ opacity:.35, transform:'scale(.97) rotate(-2deg)' },{opacity:1,transform:'scale(1) rotate(0)'}],{duration:610,easing:'cubic-bezier(.2,.75,.25,1)'}),
