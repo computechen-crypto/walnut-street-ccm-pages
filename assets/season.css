@@ -76,51 +76,26 @@
     background-image:var(--season-tall,var(--season-art));background-position:50% 54%;transform-origin:50% 60%;
   }
   :root[data-season]:not([data-season='ordinary']) .hero-photo::after{
-    background:linear-gradient(180deg,color-mix(in srgb,var(--season-scrim) 70%,transparent),color-mix(in srgb,var(--season-scrim) 75%,transparent) 35%,color-mix(in srgb,var(--season-scrim) 45%,transparent) 45%,transparent 59%,#100a083b 83%,#100a08c7);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--season-scrim) 76%,transparent),color-mix(in srgb,var(--season-scrim) 85%,transparent) 37%,color-mix(in srgb,var(--season-scrim) 54%,transparent) 48%,transparent 64%,#100a083b 83%,#100a08c7);
   }
 }
 
 :root[data-season]:not([data-season='ordinary']) :is(.paper-section,.service-band){
   color:var(--ink);border-color:var(--season-edge);
-  background:linear-gradient(114deg,color-mix(in srgb,var(--season-paper) 30%,transparent),#fff3dd38 55%,color-mix(in srgb,var(--season-paper) 43%,transparent)),var(--vellum) center/900px auto;
 }
 :root[data-season]:not([data-season='ordinary']) :is(.paper-section,.service-band) :is(.eyebrow,.text-link){color:var(--season-ink)}
 :root[data-season]:not([data-season='ordinary']) .paper-section :is(.button-ink,.faith-switches [aria-pressed='true']){
   background:var(--season-ink);color:#fff5e6;border-color:var(--season-ink);
 }
-:root[data-season]:not([data-season='ordinary']) :is(.trinity-section,.sermon-section,.site-footer){
-  background:linear-gradient(122deg,color-mix(in srgb,var(--season-mid) 87%,transparent),color-mix(in srgb,var(--season-deep) 91%,transparent) 73%),var(--table) center/cover;
-  border-color:var(--season-trim);
-}
 :root[data-season]:not([data-season='ordinary']) :is(.trinity-section,.sermon-stage,.site-footer) .eyebrow{color:var(--season-light)}
 :root[data-season]:not([data-season='ordinary']) .trinity-controls [aria-pressed='true']{background:linear-gradient(var(--season-light),color-mix(in srgb,var(--season-light) 70%,var(--season-trim)));border-color:var(--season-trim);box-shadow:inset 0 1px #fff9ea}
 :root[data-season]:not([data-season='ordinary']) :is(.stained-window,.scripture-frame){background:var(--season-mid)}
-:root[data-season]:not([data-season='ordinary']) .prayer-section{background:var(--season-deep);border-color:var(--season-trim)}
-:root[data-season]:not([data-season='ordinary']) .prayer-photo{
-  background:linear-gradient(90deg,transparent,var(--season-deep) 64%),var(--season-art) left 55%/min(690px,75%) auto no-repeat;
-  opacity:.48;
-}
-
-:root[data-season]:not([data-season='ordinary']) .calendar-section{background:linear-gradient(120deg,color-mix(in srgb,var(--season-mid) 82%,transparent),var(--season-deep) 76%),var(--table) center/cover}
-:root[data-season]:not([data-season='ordinary']) .calendar-section::before{
-  inset:0 0 auto;height:clamp(210px,31vw,390px);opacity:.54;
-  background:var(--season-art) right 38% / min(810px,82%) auto no-repeat;
-  mask-image:linear-gradient(0deg,transparent,#000 42%),linear-gradient(90deg,transparent 20%,#000 66%);
-  mask-composite:intersect;
-}
 :root[data-season]:not([data-season='ordinary']) .calendar-heading .eyebrow{color:var(--season-light)}
 :root[data-season]:not([data-season='ordinary']) :is(.calendar-heading h1,.calendar-intro p){text-shadow:0 2px 7px #130a07}
 :root[data-season]:not([data-season='ordinary']) .ledger{border-color:var(--season-trim)}
 :root[data-season]:not([data-season='ordinary']) .ledger-right .calendar-seal{color:var(--season-light);background:var(--season-ink);border-color:var(--season-mid);box-shadow:0 4px 3px #68382070,inset 0 0 0 2px var(--season-edge)}
 :root[data-season]:not([data-season='ordinary']) .day-cell[aria-pressed='true']{background:var(--season-ink);color:#fff5e6;box-shadow:inset 1px 2px 4px #2b242363,0 0 0 1px var(--season-edge)}
 :root[data-season]:not([data-season='ordinary']) .ledger-notes{border-color:var(--season-trim)}
-:root[data-season]:not([data-season='ordinary']) .bulletin-page{position:relative;isolation:isolate}
-:root[data-season]:not([data-season='ordinary']) .bulletin-page::before{
-  content:'';position:absolute;inset:0;z-index:-1;opacity:.19;pointer-events:none;
-  background:var(--season-art) right top / min(810px,75%) auto no-repeat;
-  mask-image:linear-gradient(114deg,transparent 39%,#000 76%),linear-gradient(0deg,transparent 22%,#000 68%);
-  mask-composite:intersect;
-}
 :root[data-season]:not([data-season='ordinary']) .prayer-count-button{background:linear-gradient(145deg,var(--season-mid),var(--season-deep));border-color:var(--season-trim)}
 :root[data-season]:not([data-season='ordinary']) .prayer-count-button .icon{color:var(--season-light)}
 :root[data-season]:not([data-season='ordinary']) .prayer-count-button:hover:not(:disabled){background:var(--season-mid)}
